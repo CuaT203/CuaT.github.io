@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop Thời Trang CuaT</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --accent:#ff4d7e;
+      --muted:#6b7280;
+      --shadow: 0 6px 20px rgba(15,23,42,0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      background: linear-gradient(90deg, #ff6b98, #ff4d7e);
+      color:white;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;gap:12px;align-items:center;
+    }
+    .logo {
+      width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,0.15);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:18px;
+    }
+    .brand h1{font-size:18px;margin:0}
+    .nav-actions{display:flex;gap:8px;align-items:center}
+
+    nav{
+      display:flex;gap:8px; justify-content:center; background:#0b1220; padding:10px 8px; flex-wrap:wrap;
+    }
+    nav a{
+      color:#fff; text-decoration:none; padding:8px 12px; border-radius:6px; font-size:14px;
+    }
+    nav a:hover{background:rgba(255,255,255,0.06)}
+
+    .container{max-width:1100px;margin:20px auto;padding:16px}
+    .card{background:var(--card); padding:16px; border-radius:12px; box-shadow:var(--shadow);}
+
+    h1,h2,h3{margin:0 0 10px 0}
+    p{color:var(--muted); margin:0 0 12px 0}
+
+    /* Grid */
+    .row{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+
+    /* Product grid */
+    .product-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px}
+    .product{
+      background:linear-gradient(180deg, #fff, #fff);
+      padding:12px; border-radius:10px; text-align:center; border:1px solid #f0f2f5;
+    }
+    .product img{width:100%; height:260px; object-fit:cover; border-radius:8px}
+    .product h4{margin:10px 0 6px 0}
+    .price{color:var(--accent); font-weight:700; margin-bottom:8px}
+
+    /* forms */
+    form input, form button, form select, form textarea{
+      width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #e6e9ef; font-size:14px;
+    }
+    label{font-weight:600; font-size:13px; display:block; margin-top:6px}
+    button.primary{background:var(--accent); color:white; border:none; cursor:pointer; padding:10px 12px; border-radius:8px}
+    button.ghost{background:transparent; border:1px solid #d1d5db; color:#111; padding:8px 10px; border-radius:8px}
+    small.error{color:#b91c1c; display:block; margin-top:6px}
+
+    /* profile */
+    .profile-row{display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+    .avatar{width:80px; height:80px; border-radius:50%; background:#fde8ef; display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent); font-size:24px}
+    .muted{color:var(--muted)}
+
+    /* cart */
+    .cart-item{display:flex; gap:12px; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px dashed #eef2f6}
+    .cart-item .left{display:flex;gap:12px;align-items:center}
+    .cart-item img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);padding:18px 8px}
+
+    /* hide pages */
+    .page{display:none}
+    .page.active{display:block}
+
+    @media (max-width:640px){
+      .product img{height:180px}
+      header{flex-direction:column;align-items:flex-start;gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">C⟡T</div>
+      <div>
+        <h1>Shop Thời Trang <strong>CuaT</strong></h1>
+        <div style="font-size:12px;color:rgba(255,255,255,0.9)">Phong cách • Chất lượng • Giá tốt</div>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <div style="color:white;font-size:14px;margin-right:8px">Xin chào, <span id="navUser">Khách</span></div>
+      <button class="ghost" onclick="showPage('profile')">Hồ sơ</button>
+      <button class="ghost" onclick="showPage('cart')">Giỏ (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <nav id="mainNav">
+    <a href="#" data-target="home">Trang chủ</a>
+    <a href="#" data-target="contact">Liên hệ</a>
+    <a href="#" data-target="login">Đăng nhập</a>
+    <a href="#" data-target="register">Đăng ký</a>
+    <a href="#" data-target="profile">Hồ sơ</a>
+    <a href="#" data-target="cart">Giỏ hàng</a>
+  </nav>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="card page active">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2>Chào mừng đến với Shop Thời Trang <strong>CuaT</strong></h2>
+          <p class="muted">Khám phá bộ sưu tập thời trang mới nhất. Thêm sản phẩm vào giỏ, đăng ký & đăng nhập để quản lý đơn hàng.</p>
+        </div>
+        <div>
+          <button class="primary" onclick="showPage('register')">Tạo tài khoản</button>
+          <button class="ghost" onclick="showPage('login')">Đăng nhập</button>
+        </div>
+      </div>
+
+      <hr style="margin:14px 0">
+
+      <h3>Sản phẩm nổi bật</h3>
+      <div class="product-grid" id="productsList"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card page">
+      <h2>Liên hệ</h2>
+      <p class="muted">Gửi tin nhắn cho chúng tôi — form demo, không gửi server.</p>
+      <form id="contactForm">
+        <label for="cname">Họ tên</label>
+        <input id="cname" type="text" placeholder="Nguyễn Văn A" required>
+        <label for="cemail">Email</label>
+        <input id="cemail" type="email" placeholder="email@example.com" required>
+        <label for="cmessage">Tin nhắn</label>
+        <textarea id="cmessage" rows="5" placeholder="Nội dung..." required></textarea>
+        <button class="primary" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="card page">
+      <h2>Đăng nhập</h2>
+      <p class="muted">Đăng nhập bằng email và mật khẩu (>=6 ký tự).</p>
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="email@example.com" required>
+        <label for="loginPassword">Mật khẩu</label>
+        <input id="loginPassword" type="password" placeholder="Mật khẩu" required>
+        <small id="loginError" class="error" style="display:none"></small>
+        <button class="primary" type="submit">Đăng nhập</button>
+        <button type="button" class="ghost" onclick="showPage('register')">Tạo tài khoản</button>
+      </form>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register" class="card page">
+      <h2>Đăng ký</h2>
+      <p class="muted">Tạo tài khoản mới để quản lý đơn hàng và thanh toán nhanh.</p>
+      <form id="registerForm" onsubmit="return handleRegister(event)">
+        <label for="regName">Họ tên</label>
+        <input id="regName" type="text" placeholder="Nguyễn Văn A" required>
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" placeholder="email@example.com" required>
+        <label for="regPassword">Mật khẩu</label>
+        <input id="regPassword" type="password" placeholder="Mật khẩu" required>
+        <label for="regConfirm">Xác nhận mật khẩu</label>
+        <input id="regConfirm" type="password" placeholder="Xác nhận mật khẩu" required>
+        <small id="regError" class="error" style="display:none"></small>
+        <button class="primary" type="submit">Đăng ký</button>
+      </form>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="card page">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2>Hồ sơ cá nhân</h2>
+          <p class="muted">Thông tin người dùng hiện đang đăng nhập (dùng localStorage để mô phỏng).</p>
+        </div>
+        <div>
+          <button class="ghost" onclick="handleLogout()">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <div class="profile-row">
+          <div class="avatar" id="profileAvatar">U</div>
+          <div>
+            <div><strong id="profileName">Khách</strong></div>
+            <div class="muted" id="profileEmail">Chưa đăng nhập</div>
+          </div>
+        </div>
+
+        <hr style="margin:12px 0">
+        <h3>Quản lý đơn hàng</h3>
+        <p class="muted">Xem giỏ hàng và hoàn tất thanh toán.</p>
+      </div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="card page">
+      <h2>Giỏ hàng của tôi</h2>
+      <p class="muted">Danh sách sản phẩm bạn đã thêm vào giỏ.</p>
+
+      <div class="card" style="margin-top:12px">
+        <div id="cartItems"></div>
+        <div id="cartEmpty" class="muted" style="display:none">Giỏ hàng đang trống.</div>
+        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center">
+          <div><strong>Tổng:</strong> <span id="cartTotal">0</span> VND</div>
+          <div>
+            <button class="primary" onclick="checkout()">Thanh toán</button>
+            <button class="ghost" onclick="clearCart()">Xóa giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 Shop Thời Trang CuaT — Demo. Không dùng backend thật.</small>
+  </footer>
+
+  <script>
+    // ----------- SPA navigation -----------
+    const pages = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('nav a[data-target]');
+    function showPage(id) {
+      pages.forEach(p => p.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      document.title = (id.charAt(0).toUpperCase() + id.slice(1)) + ' - Shop CuaT';
+      if (id === 'profile') renderProfile();
+      if (id === 'cart') renderCart();
+    }
+    navLinks.forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const tgt = a.getAttribute('data-target');
+        showPage(tgt);
+      });
+    });
+
+    // ----------- Sample products with images -----------
+    const PRODUCTS = [
+      {id:1, name:"Váy Hoa Mùa Hè", price:350000, img:"https://images.unsplash.com/photo-1520975919715-7d6cfb4a5b2b?auto=format&fit=crop&w=800&q=60"},
+      {id:2, name:"Áo Thun Basic", price:150000, img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=60"},
+      {id:3, name:"Quần Jean Nữ", price:400000, img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=60"},
+      {id:4, name:"Giày Thể Thao", price:650000, img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=60"},
+      {id:5, name:"Túi Xách Mini", price:220000, img:"https://images.unsplash.com/photo-1570076958513-5399b94b0b73?auto=format&fit=crop&w=800&q=60"}
+    ];
+
+    function renderProducts(){
+      const root = document.getElementById('productsList');
+      root.innerHTML = '';
+      PRODUCTS.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+          <img src="${p.img}" alt="${escapeHtml(p.name)}">
+          <h4>${escapeHtml(p.name)}</h4>
+          <div class="price">${p.price.toLocaleString()} VND</div>
+          <button class="primary" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
+        `;
+        root.appendChild(div);
+      });
+    }
+
+    // small helper to avoid XSS in demo
+    function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
+
+    // ----------- localStorage helpers -----------
+    function saveUsers(users){ localStorage.setItem('shop_users', JSON.stringify(users)); }
+    function loadUsers(){ return JSON.parse(localStorage.getItem('shop_users')||'[]'); }
+
+    function saveSession(email){ localStorage.setItem('shop_session', email); updateNavUser(); }
+    function loadSession(){ return localStorage.getItem('shop_session') || null; }
+    function clearSession(){ localStorage.removeItem('shop_session'); updateNavUser(); }
+
+    function saveCart(cart){ localStorage.setItem('shop_cart', JSON.stringify(cart)); updateCartCount(); }
+    function loadCart(){ return JSON.parse(localStorage.getItem('shop_cart')||'[]'); }
+    function updateCartCount(){ const count = loadCart().reduce((s,i)=>s+i.qty,0); document.getElementById('cartCount').innerText = count; }
+
+    // ----------- Register & Login -----------
+    function handleRegister(e){
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pwd = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+      const err = document.getElementById('regError'); err.style.display='none';
+
+      if (!name || !email || !pwd || !confirm){ showError(err,'Vui lòng điền đầy đủ'); return false; }
+      if (!validateEmail(email)){ showError(err,'Email không hợp lệ'); return false; }
+      if (pwd.length < 6){ showError(err,'Mật khẩu phải >= 6 ký tự'); return false; }
+      if (pwd !== confirm){ showError(err,'Mật khẩu xác nhận không khớp'); return false; }
+
+      const users = loadUsers();
+      if (users.find(u=>u.email === email)){ showError(err,'Email đã được đăng ký'); return false; }
+
+      users.push({name:name, email:email, password:pwd});
+      saveUsers(users);
+      alert('Đăng ký thành công! Vui lòng đăng nhập.');
+      document.getElementById('registerForm').reset();
+      showPage('login');
+      return false;
+    }
+
+    function handleLogin(e){
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pwd = document.getElementById('loginPassword').value;
+      const err = document.getElementById('loginError'); err.style.display='none';
+      if (!email || !pwd){ showError(err,'Vui lòng điền đầy đủ'); return false; }
+      if (!validateEmail(email)){ showError(err,'Email không hợp lệ'); return false; }
+      if (pwd.length < 6){ showError(err,'Mật khẩu phải >= 6 ký tự'); return false; }
+
+      const users = loadUsers();
+      const user = users.find(u=>u.email === email && u.password === pwd);
+      if (!user){ showError(err,'Email hoặc mật khẩu không đúng'); return false; }
+
+      saveSession(email);
+      alert('Đăng nhập thành công!');
+      document.getElementById('loginForm').reset();
+      showPage('profile');
+      return false;
+    }
+
+    function showError(el,msg){
+      el.style.display='block';
+      el.innerText = msg;
+    }
+    function validateEmail(email){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+    // ----------- Profile -----------
+    function renderProfile(){
+      const email = loadSession();
+      const nameEl = document.getElementById('profileName');
+      const emailEl = document.getElementById('profileEmail');
+      const avatarEl = document.getElementById('profileAvatar');
+      if (!email){
+        nameEl.innerText = 'Khách';
+        emailEl.innerText = 'Chưa đăng nhập';
+        avatarEl.innerText = 'G';
+        alert('Bạn chưa đăng nhập — chuyển tới trang Đăng nhập.');
+        showPage('login');
+        return;
+      }
+      const users = loadUsers();
+      const user = users.find(u=>u.email === email);
+      if (!user){ clearSession(); showPage('login'); return; }
+      nameEl.innerText = user.name;
+      emailEl.innerText = user.email;
+      avatarEl.innerText = user.name.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+      updateNavUser();
+    }
+
+    function updateNavUser(){
+      const email = loadSession();
+      const navUser = document.getElementById('navUser');
+      if (!email) { navUser.innerText = 'Khách'; return; }
+      const users = loadUsers();
+      const user = users.find(u=>u.email===email);
+      navUser.innerText = user ? user.name.split(' ')[0] : 'Khách';
+    }
+
+    function handleLogout(){
+      clearSession();
+      alert('Đã đăng xuất.');
+      showPage('home');
+    }
+
+    // ----------- Cart -----------
+    function addToCart(productId){
+      const prod = PRODUCTS.find(p=>p.id===productId);
+      if (!prod) return;
+      const cart = loadCart();
+      const existing = cart.find(i=>i.id===prod.id);
+      if (existing) existing.qty += 1;
+      else cart.push({id:prod.id, name:prod.name, price:prod.price, qty:1, img:prod.img});
+      saveCart(cart);
+      alert(`Đã thêm "${prod.name}" vào giỏ hàng.`);
+      updateCartCount();
+    }
+
+    function renderCart(){
+      const cart = loadCart();
+      const root = document.getElementById('cartItems');
+      const empty = document.getElementById('cartEmpty');
+      root.innerHTML = '';
+      if (cart.length === 0){
+        empty.style.display='block';
+        document.getElementById('cartTotal').innerText = '0';
+        updateCartCount();
+        return;
+      }
+      empty.style.display='none';
+      let total = 0;
+      cart.forEach(item=>{
+        total += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `<div class="left">
+            <img src="${item.img}" alt="${escapeHtml(item.name)}">
+            <div>
+              <strong>${escapeHtml(item.name)}</strong>
+              <div class="muted">${item.price.toLocaleString()} VND</div>
+            </div>
+          </div>
+          <div style="min-width:160px; text-align:right">
+            <div class="muted">Số lượng: <input type="number" min="1" value="${item.qty}" style="width:60px; display:inline-block" onchange="updateQty(${item.id},this.value)"></div>
+            <button class="ghost btn-inline" onclick="removeItem(${item.id})" style="margin-top:8px">Xóa</button>
+          </div>`;
+        root.appendChild(div);
+      });
+      document.getElementById('cartTotal').innerText = total.toLocaleString();
+      updateCartCount();
+    }
+
+    function updateQty(id, val){
+      const cart = loadCart();
+      const it = cart.find(i=>i.id===id);
+      if (!it) return;
+      it.qty = Math.max(1, parseInt(val)||1);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function removeItem(id){
+      let cart = loadCart();
+      cart = cart.filter(i=>i.id !== id);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function clearCart(){
+      if (!confirm('Bạn chắc chắn muốn xóa tất cả sản phẩm trong giỏ?')) return;
+      saveCart([]);
+      renderCart();
+    }
+
+    function checkout(){
+      const session = loadSession();
+      if (!session){ alert('Bạn cần đăng nhập để thanh toán.'); showPage('login'); return; }
+      const cart = loadCart();
+      if (cart.length === 0){ alert('Giỏ hàng trống.'); return; }
+      // giả lập thanh toán
+      alert('Thanh toán thành công — cảm ơn bạn!');
+      saveCart([]);
+      renderCart();
+      showPage('profile');
+    }
+
+    // ----------- Contact form -----------
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const msg = document.getElementById('cmessage').value.trim();
+      if (!name || !email || !msg){ alert('Vui lòng điền đầy đủ thông tin.'); return; }
+      if (!validateEmail(email)){ alert('Email không hợp lệ.'); return; }
+      alert('Cảm ơn bạn! Tin nhắn đã được ghi (giả lập).');
+      this.reset();
+      showPage('home');
+    });
+
+    // ----------- Init -----------
+    function init(){
+      renderProducts();
+      updateCartCount();
+      if (!localStorage.getItem('shop_users')){
+        // tạo user demo: demo@cuat / 123456
+        saveUsers([{name:'Người Dùng Demo', email:'demo@cuat', password:'123456'}]);
+      }
+      if (!localStorage.getItem('shop_cart')) saveCart([]);
+      updateNavUser();
+      showPage('home');
+    }
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
